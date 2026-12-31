@@ -1,0 +1,97 @@
+"""Post the next unposted reel in queue/ to YouTube and Instagram. Standard library only."""
+import json, os, sys, time, urllib.error, urllib.parse, urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+LOG = ROOT / "posted.json"
+YT_CHANNEL = "UCn0a2PggOfrAnw3bHpSAafA"
+IG_USERNAME = "rozgharelunuskhe"
+IG = "https://graph.instagram.com/v23.0"
+
+
+def call(url, data=None, headers=None, method=None):
+    req = urllib.request.Request(url, data=data, headers=headers or {}, method=method)
+    try:
+        with urllib.request.urlopen(req, timeout=300) as r:
+            body = r.read()
+            return (json.loads(body) if body else {}), r.headers
+    except urllib.error.HTTPError as e:
+        # The URL can hold a token, so only the service's answer is shown.
+        raise RuntimeError(f"HTTP {e.code}: {e.read().decode(errors='replace')[:500]}") from None
+
+
+def form(d):
+    return urllib.parse.urlencode(d).encode()
+
+
+def youtube(post, video):
+    tok = call("https://oauth2.googleapis.com/token", form({
+        "client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"],
+        "refresh_token": os.environ["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"}))[0]["access_token"]
+    auth = {"Authorization": f"Bearer {tok}"}
+    items = call("https://www.googleapis.com/youtube/v3/channels?part=id&mine=true", headers=auth)[0].get("items", [])
+    if [i["id"] for i in items] != [YT_CHANNEL]:
+        raise RuntimeError("Signed in to a different YouTube channel, nothing posted")
+    data = video.read_bytes()
+    meta = {"snippet": {"title": post["youtube_title"], "description": post["youtube_description"],
+                        "tags": post["youtube_tags"], "categoryId": "26",
+                        "defaultLanguage": "hi", "defaultAudioLanguage": "hi"},
+            "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
+    _, h = call("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
+                json.dumps(meta).encode(),
+                {**auth, "Content-Type": "application/json; charset=UTF-8",
+                 "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(len(data))})
+    r, _ = call(h["Location"], data, {**auth, "Content-Type": "video/mp4"}, "PUT")
+    return f"https://www.youtube.com/shorts/{r['id']}"
+
+
+def instagram(post, video):
+    tok = os.environ["IG_TOKEN"]
+    auth = {"Authorization": f"Bearer {tok}"}
+    me = call(f"{IG}/me?fields=user_id,username", headers=auth)[0]
+    if me["username"] != IG_USERNAME:
+        raise RuntimeError("Signed in to a different Instagram account, nothing posted")
+    path = urllib.parse.quote(video.relative_to(ROOT).as_posix())
+    url = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/{os.environ['GITHUB_SHA']}/{path}"
+    box = call(f"{IG}/{me['user_id']}/media", form({
+        "media_type": "REELS", "video_url": url, "caption": post["instagram_caption"], "share_to_feed": "true"}), auth)[0]["id"]
+    for _ in range(40):
+        s = call(f"{IG}/{box}?fields=status_code,status", headers=auth)[0]
+        if s["status_code"] == "FINISHED":
+            break
+        if s["status_code"] in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"Instagram could not process the video: {s.get('status')}")
+        time.sleep(10)
+    else:
+        raise RuntimeError("Instagram took too long to process the video")
+    mid = call(f"{IG}/{me['user_id']}/media_publish", form({"creation_id": box}), auth)[0]["id"]
+    try:
+        return call(f"{IG}/{mid}?fields=permalink", headers=auth)[0]["permalink"]
+    except Exception:
+        return mid  # it is already public, so it must be recorded
+
+
+def main():
+    log = json.loads(LOG.read_text(encoding="utf-8")) if LOG.exists() else {}
+    posts = [d for d in sorted((ROOT / "queue").iterdir()) if (d / "post.json").exists() and (d / "reel.mp4").exists()]
+    bad = 0
+    # Each site keeps its own place in the queue, so a problem on one never stops the other.
+    for name, fn in (("youtube", youtube), ("instagram", instagram)):
+        d = next((d for d in posts if name not in log.get(d.name, {})), None)
+        if d is None:
+            print(f"::warning::{name}: the queue is empty, nothing to post today")
+            continue
+        try:
+            link = fn(json.loads((d / "post.json").read_text(encoding="utf-8")), d / "reel.mp4")
+        except Exception as e:
+            bad = 1
+            print(f"::error::{name}, {d.name}: {type(e).__name__}: {e}")
+            continue
+        log.setdefault(d.name, {})[name] = link
+        LOG.write_text(json.dumps(log, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(name, link)
+    return bad
+
+
+if __name__ == "__main__":
+    sys.exit(main())
