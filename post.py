@@ -1,4 +1,4 @@
-"""Post the next unposted reel in queue/ to YouTube and Instagram. Standard library only."""
+"""Post the next unposted reel in queue/ to YouTube, Instagram and Facebook. Standard library only."""
 import json, os, sys, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
@@ -6,6 +6,7 @@ ROOT = Path(__file__).parent
 LOG = ROOT / "posted.json"
 YT_CHANNEL = "UCn0a2PggOfrAnw3bHpSAafA"
 IG_USERNAME = "rozgharelunuskhe"
+FB_PAGE = "Roz Gharelu Nuskhe"
 IG = "https://graph.facebook.com/v26.0"
 
 
@@ -72,14 +73,44 @@ def instagram(post, video):
         return mid  # it is already public, so it must be recorded
 
 
+def facebook(post, video):
+    pages = call(f"{IG}/me/accounts?fields=id,name,access_token",
+                 headers={"Authorization": f"Bearer {os.environ['FB_TOKEN']}"})[0].get("data", [])
+    if [p["name"] for p in pages] != [FB_PAGE]:
+        raise RuntimeError(f"The Facebook key must cover only the Page {FB_PAGE}, nothing posted")
+    me, tok = pages[0]["id"], pages[0]["access_token"]
+    auth = {"Authorization": f"Bearer {tok}"}
+    data = video.read_bytes()
+    vid = call(f"{IG}/{me}/video_reels", form({"upload_phase": "start"}), auth)[0]["video_id"]
+    call(f"https://rupload.facebook.com/video-upload/v26.0/{vid}", data,
+         {"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(len(data)),
+          "Content-Type": "application/octet-stream"})
+    call(f"{IG}/{me}/video_reels", form({"upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
+                                         "description": post.get("facebook_caption", post["instagram_caption"])}), auth)
+    link = f"https://www.facebook.com/reel/{vid}"
+    # From here the reel may already be public, so only a clear failure counts as one.
+    for _ in range(30):
+        time.sleep(10)
+        try:
+            s = call(f"{IG}/{vid}?fields=status", headers=auth)[0]["status"]
+        except Exception:
+            continue
+        if s.get("video_status") == "error":
+            raise RuntimeError(f"Facebook could not process the video: {json.dumps(s)[:400]}")
+        if s.get("publishing_phase", {}).get("status") == "complete":
+            break
+    return link
+
+
 def main():
     log = json.loads(LOG.read_text(encoding="utf-8")) if LOG.exists() else {}
     posts = [d for d in sorted((ROOT / "queue").iterdir()) if (d / "post.json").exists() and (d / "reel.mp4").exists()]
     bad = 0
     # Each site keeps its own place in the queue, so a problem on one never stops the other.
-    for name, fn in (("youtube", youtube), ("instagram", instagram)):
-        if name == "instagram" and not os.environ.get("IG_TOKEN"):
-            print("::notice::instagram: not connected yet, skipped")
+    for name, fn in (("youtube", youtube), ("instagram", instagram), ("facebook", facebook)):
+        key = {"instagram": "IG_TOKEN", "facebook": "FB_TOKEN"}.get(name)
+        if key and not os.environ.get(key):
+            print(f"::notice::{name}: not connected yet, skipped")
             continue
         d = next((d for d in posts if name not in log.get(d.name, {})), None)
         if d is None:
