@@ -77,6 +77,9 @@ def main():
     bad = 0
     # Each site keeps its own place in the queue, so a problem on one never stops the other.
     for name, fn in (("youtube", youtube), ("instagram", instagram)):
+        if name == "instagram" and not os.environ.get("IG_TOKEN"):
+            print("::notice::instagram: not connected yet, skipped")
+            continue
         d = next((d for d in posts if name not in log.get(d.name, {})), None)
         if d is None:
             print(f"::warning::{name}: the queue is empty, nothing to post today")
