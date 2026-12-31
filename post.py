@@ -6,7 +6,7 @@ ROOT = Path(__file__).parent
 LOG = ROOT / "posted.json"
 YT_CHANNEL = "UCn0a2PggOfrAnw3bHpSAafA"
 IG_USERNAME = "rozgharelunuskhe"
-IG = "https://graph.instagram.com/v23.0"
+IG = "https://graph.facebook.com/v26.0"
 
 
 def call(url, data=None, headers=None, method=None):
@@ -48,12 +48,13 @@ def youtube(post, video):
 def instagram(post, video):
     tok = os.environ["IG_TOKEN"]
     auth = {"Authorization": f"Bearer {tok}"}
-    me = call(f"{IG}/me?fields=user_id,username", headers=auth)[0]
-    if me["username"] != IG_USERNAME:
-        raise RuntimeError("Signed in to a different Instagram account, nothing posted")
+    accounts = call(f"{IG}/me/assigned_instagram_accounts?fields=id,username", headers=auth)[0].get("data", [])
+    me = next((a["id"] for a in accounts if a.get("username") == IG_USERNAME), None)
+    if me is None:
+        raise RuntimeError(f"The Instagram key does not cover {IG_USERNAME}, nothing posted")
     path = urllib.parse.quote(video.relative_to(ROOT).as_posix())
     url = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/{os.environ['GITHUB_SHA']}/{path}"
-    box = call(f"{IG}/{me['user_id']}/media", form({
+    box = call(f"{IG}/{me}/media", form({
         "media_type": "REELS", "video_url": url, "caption": post["instagram_caption"], "share_to_feed": "true"}), auth)[0]["id"]
     for _ in range(40):
         s = call(f"{IG}/{box}?fields=status_code,status", headers=auth)[0]
@@ -64,7 +65,7 @@ def instagram(post, video):
         time.sleep(10)
     else:
         raise RuntimeError("Instagram took too long to process the video")
-    mid = call(f"{IG}/{me['user_id']}/media_publish", form({"creation_id": box}), auth)[0]["id"]
+    mid = call(f"{IG}/{me}/media_publish", form({"creation_id": box}), auth)[0]["id"]
     try:
         return call(f"{IG}/{mid}?fields=permalink", headers=auth)[0]["permalink"]
     except Exception:
