@@ -1,0 +1,38 @@
+name: Make reel
+on:
+  push:
+    branches: [main]
+    paths: ["queue/**/scenes.json", "make_reel.py", ".github/workflows/make-reel.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: make-reel
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: cache
+        with:
+          path: .cache
+          key: voice-and-font-1
+      - name: Get the free voice and font
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p .cache && cd .cache
+          curl -sfL -o Baloo2.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/baloo2/Baloo2%5Bwght%5D.ttf"
+          curl -sfL https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_0.tar.bz2 | tar xj
+      - run: sudo apt-get update -qq && sudo apt-get install -yqq ffmpeg
+      - run: pip install -q numpy soundfile onnxruntime phonemizer-fork==3.3.2 espeakng-loader==0.2.4
+      - run: python3 make_reel.py
+      - name: Save the reel
+        run: |
+          git add queue
+          git diff --cached --quiet && exit 0
+          git config user.name "daily-post"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add reel"
+          git pull --rebase
+          git push
