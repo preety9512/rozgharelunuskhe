@@ -1,0 +1,31 @@
+name: Daily post
+on:
+  schedule:
+    - cron: "23 13 * * *" # 6:53 PM India time
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: daily-post
+jobs:
+  post:
+    if: vars.POSTING == 'on' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 post.py
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      - name: Save what was posted
+        if: always()
+        run: |
+          [ -f posted.json ] || exit 0
+          git add posted.json
+          git diff --cached --quiet && exit 0
+          git config user.name "daily-post"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Record posts"
+          git push
