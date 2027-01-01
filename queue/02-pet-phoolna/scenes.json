@@ -1,0 +1,48 @@
+{
+ "speed": 1.1,
+ "scenes": [
+  {
+   "art": "<rect x=\"178\" y=\"118\" width=\"44\" height=\"40\" fill=\"#D9945F\"/><ellipse cx=\"200\" cy=\"78\" rx=\"54\" ry=\"62\" fill=\"#E8A872\"/><path d=\"M143 80C132 8 180 2 204 4c44 0 66 32 54 78-10-26-20-38-36-42-26 16-54 12-66 16-6 8-10 16-13 24Z\" fill=\"#3A2A20\"/><path d=\"M168 74q10-10 20 0M212 74q10-10 20 0\" stroke=\"#3A2A20\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"200\" cy=\"112\" rx=\"11\" ry=\"13\" fill=\"#7A2E24\"/><path d=\"M128 190q-60 40-30 96M272 190q60 40 30 96\" stroke=\"#E8A872\" stroke-width=\"26\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M130 176q70-40 140 0l10 60H120Z\" fill=\"#1F5B4A\"/><circle cx=\"200\" cy=\"270\" r=\"112\" fill=\"#F2B441\"/><ellipse cx=\"156\" cy=\"222\" rx=\"20\" ry=\"34\" fill=\"#fff\" opacity=\".55\" transform=\"rotate(35 156 222)\"/><path d=\"M200 380l-16 18h32Z\" fill=\"#D98A1E\"/><path d=\"M180 290q20 14 40 0\" stroke=\"#D98A1E\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M60 200l-26-14M52 262H20M340 200l26-14M348 262h32\" stroke=\"#FFF4DC\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/>",
+   "bg": "#C2401C",
+   "title": "खाते ही पेट गुब्बारा?",
+   "sub": "किचन की 1 चीज़ काम आ सकती है",
+   "say": "खाना खाते ही, पेट गुब्बारा बन जाता है?"
+  },
+  {
+   "art": "<ellipse cx=\"200\" cy=\"196\" rx=\"128\" ry=\"34\" fill=\"#7FB069\"/><ellipse cx=\"118\" cy=\"152\" rx=\"19\" ry=\"7\" fill=\"#8CC57A\" transform=\"rotate(0 118 152)\"/><ellipse cx=\"171\" cy=\"169\" rx=\"19\" ry=\"7\" fill=\"#A9C66C\" transform=\"rotate(67 171 169)\"/><ellipse cx=\"224\" cy=\"186\" rx=\"19\" ry=\"7\" fill=\"#6FA65A\" transform=\"rotate(134 224 186)\"/><ellipse cx=\"277\" cy=\"161\" rx=\"19\" ry=\"7\" fill=\"#8CC57A\" transform=\"rotate(21 277 161)\"/><ellipse cx=\"164\" cy=\"178\" rx=\"19\" ry=\"7\" fill=\"#A9C66C\" transform=\"rotate(88 164 178)\"/><ellipse cx=\"217\" cy=\"153\" rx=\"19\" ry=\"7\" fill=\"#6FA65A\" transform=\"rotate(155 217 153)\"/><ellipse cx=\"270\" cy=\"170\" rx=\"19\" ry=\"7\" fill=\"#8CC57A\" transform=\"rotate(42 270 170)\"/><ellipse cx=\"157\" cy=\"187\" rx=\"19\" ry=\"7\" fill=\"#A9C66C\" transform=\"rotate(109 157 187)\"/><ellipse cx=\"210\" cy=\"162\" rx=\"19\" ry=\"7\" fill=\"#6FA65A\" transform=\"rotate(176 210 162)\"/><ellipse cx=\"263\" cy=\"179\" rx=\"19\" ry=\"7\" fill=\"#8CC57A\" transform=\"rotate(63 263 179)\"/><ellipse cx=\"150\" cy=\"154\" rx=\"19\" ry=\"7\" fill=\"#A9C66C\" transform=\"rotate(130 150 154)\"/><ellipse cx=\"203\" cy=\"171\" rx=\"19\" ry=\"7\" fill=\"#6FA65A\" transform=\"rotate(17 203 171)\"/><ellipse cx=\"256\" cy=\"188\" rx=\"19\" ry=\"7\" fill=\"#8CC57A\" transform=\"rotate(84 256 188)\"/><ellipse cx=\"143\" cy=\"163\" rx=\"19\" ry=\"7\" fill=\"#A9C66C\" transform=\"rotate(151 143 163)\"/><ellipse cx=\"196\" cy=\"180\" rx=\"19\" ry=\"7\" fill=\"#6FA65A\" transform=\"rotate(38 196 180)\"/><ellipse cx=\"249\" cy=\"155\" rx=\"19\" ry=\"7\" fill=\"#8CC57A\" transform=\"rotate(105 249 155)\"/><ellipse cx=\"136\" cy=\"172\" rx=\"19\" ry=\"7\" fill=\"#A9C66C\" transform=\"rotate(172 136 172)\"/><ellipse cx=\"189\" cy=\"189\" rx=\"19\" ry=\"7\" fill=\"#6FA65A\" transform=\"rotate(59 189 189)\"/><ellipse cx=\"242\" cy=\"164\" rx=\"19\" ry=\"7\" fill=\"#8CC57A\" transform=\"rotate(126 242 164)\"/><ellipse cx=\"129\" cy=\"181\" rx=\"19\" ry=\"7\" fill=\"#A9C66C\" transform=\"rotate(13 129 181)\"/><ellipse cx=\"182\" cy=\"156\" rx=\"19\" ry=\"7\" fill=\"#6FA65A\" transform=\"rotate(80 182 156)\"/><ellipse cx=\"235\" cy=\"173\" rx=\"19\" ry=\"7\" fill=\"#8CC57A\" transform=\"rotate(147 235 173)\"/><ellipse cx=\"122\" cy=\"190\" rx=\"19\" ry=\"7\" fill=\"#A9C66C\" transform=\"rotate(34 122 190)\"/><ellipse cx=\"175\" cy=\"165\" rx=\"19\" ry=\"7\" fill=\"#6FA65A\" transform=\"rotate(101 175 165)\"/><ellipse cx=\"228\" cy=\"182\" rx=\"19\" ry=\"7\" fill=\"#8CC57A\" transform=\"rotate(168 228 182)\"/><ellipse cx=\"281\" cy=\"157\" rx=\"19\" ry=\"7\" fill=\"#A9C66C\" transform=\"rotate(55 281 157)\"/><ellipse cx=\"168\" cy=\"174\" rx=\"19\" ry=\"7\" fill=\"#6FA65A\" transform=\"rotate(122 168 174)\"/><ellipse cx=\"221\" cy=\"191\" rx=\"19\" ry=\"7\" fill=\"#8CC57A\" transform=\"rotate(9 221 191)\"/><ellipse cx=\"274\" cy=\"166\" rx=\"19\" ry=\"7\" fill=\"#A9C66C\" transform=\"rotate(76 274 166)\"/><ellipse cx=\"161\" cy=\"183\" rx=\"19\" ry=\"7\" fill=\"#6FA65A\" transform=\"rotate(143 161 183)\"/><ellipse cx=\"214\" cy=\"158\" rx=\"19\" ry=\"7\" fill=\"#8CC57A\" transform=\"rotate(30 214 158)\"/><ellipse cx=\"267\" cy=\"175\" rx=\"19\" ry=\"7\" fill=\"#A9C66C\" transform=\"rotate(97 267 175)\"/><ellipse cx=\"154\" cy=\"192\" rx=\"19\" ry=\"7\" fill=\"#6FA65A\" transform=\"rotate(164 154 192)\"/><ellipse cx=\"207\" cy=\"167\" rx=\"19\" ry=\"7\" fill=\"#8CC57A\" transform=\"rotate(51 207 167)\"/><path d=\"M62 200H338C334 290 288 336 200 336S66 290 62 200Z\" fill=\"#FFF4DC\"/><rect x=\"50\" y=\"190\" width=\"300\" height=\"28\" rx=\"14\" fill=\"#C9743A\"/><path d=\"M226 176L340 40\" stroke=\"#C9743A\" stroke-width=\"16\" fill=\"none\" stroke-linecap=\"round\"/>",
+   "bg": "#1F4F66",
+   "title": "सौंफ का पानी",
+   "sub": "आधा छोटा चम्मच सौंफ, हल्की कूटी हुई",
+   "say": "आधा छोटा चम्मच सौंफ, हल्की सी कूट लीजिए।"
+  },
+  {
+   "art": "<path d=\"M150 96q-16-20 0-40t0-36M200 96q-16-20 0-40t0-36M250 96q-16-20 0-40t0-36\" stroke=\"#FFF4DC\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M84 130H300V270a70 70 0 0 1-70 70H154a70 70 0 0 1-70-70Z\" fill=\"#FFF4DC\"/><path d=\"M300 164h26a44 44 0 0 1 0 88h-26\" stroke=\"#FFF4DC\" stroke-width=\"22\" fill=\"none\"/><ellipse cx=\"192\" cy=\"134\" rx=\"108\" ry=\"22\" fill=\"#C7B23C\"/><g fill=\"#6FA65A\"><ellipse cx=\"160\" cy=\"132\" rx=\"13\" ry=\"5\"/><ellipse cx=\"206\" cy=\"140\" rx=\"13\" ry=\"5\"/><ellipse cx=\"236\" cy=\"130\" rx=\"13\" ry=\"5\"/></g><rect x=\"60\" y=\"350\" width=\"270\" height=\"18\" rx=\"9\" fill=\"#C9743A\"/>",
+   "bg": "#6B3A12",
+   "title": "1 कप उबलता पानी डालें",
+   "sub": "15 मिनट ढकें, छानें, गुनगुना पिएँ",
+   "say": "एक कप उबलता पानी डालकर, पंद्रह मिनट ढक दीजिए। छानकर, गुनगुना पीजिए।"
+  },
+  {
+   "art": "<g transform=\"translate(40 0) scale(.8)\"><rect x=\"178\" y=\"118\" width=\"44\" height=\"40\" fill=\"#D9945F\"/><ellipse cx=\"200\" cy=\"78\" rx=\"54\" ry=\"62\" fill=\"#E8A872\"/><path d=\"M143 80C132 8 180 2 204 4c44 0 66 32 54 78-10-26-20-38-36-42-26 16-54 12-66 16-6 8-10 16-13 24Z\" fill=\"#3A2A20\"/><path d=\"M168 74q10 8 20 0M212 74q10 8 20 0\" stroke=\"#3A2A20\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M182 104q18 18 36 0\" stroke=\"#8A3B2A\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/></g><path d=\"M200 250L150 310L120 372M200 250L246 306L282 366\" stroke=\"#3A2A20\" stroke-width=\"30\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M170 160L128 214L160 246M230 160L276 204L304 180\" stroke=\"#E8A872\" stroke-width=\"22\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M160 130q40-20 80 0l6 130H154Z\" fill=\"#F2B441\"/><path d=\"M102 378h32M276 372h34\" stroke=\"#FFF4DC\" stroke-width=\"18\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M40 180h50M24 230h50M40 280h50\" stroke=\"#FFF4DC\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/>",
+   "bg": "#1F5B4A",
+   "title": "फिर थोड़ा टहलिए",
+   "sub": "गैस और भारीपन में आराम मिल सकता है",
+   "say": "फिर थोड़ा टहलिए। गैस और भारीपन में आराम मिल सकता है।"
+  },
+  {
+   "art": "doctor",
+   "bg": "#7A2630",
+   "title": "डॉक्टर से कब मिलें?",
+   "sub": "बार-बार पेट फूले, तेज़ दर्द, उल्टी या वज़न घटे",
+   "say": "बार-बार पेट फूले, तेज़ दर्द, उल्टी हो, या वज़न घटे, तो डॉक्टर को दिखाएं। गर्भवती महिलाएं और छोटे बच्चे, पहले डॉक्टर से पूछें।",
+   "note": "गर्भवती, स्तनपान कराने वाली माँ और 12 साल से छोटे बच्चे: पहले डॉक्टर से पूछें। सौंफ से एलर्जी हो तो न लें। सामान्य जानकारी, डॉक्टर की सलाह का विकल्प नहीं।"
+  },
+  {
+   "art": "logo",
+   "bg": "#1F5B4A",
+   "title": "सौंफ या अजवाइन?",
+   "sub": "कमेंट में बताइए, फ़ॉलो कीजिए",
+   "say": "आप सौंफ लेते हैं या अजवाइन? कमेंट में बताइए, और फ़ॉलो कीजिए।"
+  }
+ ]
+}
