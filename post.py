@@ -1,5 +1,6 @@
 """Post the next unposted reel in queue/ to YouTube, Instagram and Facebook. Standard library only."""
-import json, os, sys, time, urllib.error, urllib.parse, urllib.request
+import json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -23,6 +24,12 @@ def call(url, data=None, headers=None, method=None):
 
 def form(d):
     return urllib.parse.urlencode(d).encode()
+
+
+def same(a, b):
+    """True when two captions start alike, ignoring spaces and line breaks."""
+    a, b = (re.sub(r"\s+", "", t or "")[:40] for t in (a, b))
+    return bool(a) and a == b
 
 
 def youtube(post, video):
@@ -53,6 +60,11 @@ def instagram(post, video):
     me = next((a["id"] for a in accounts if a.get("username") == IG_USERNAME), None)
     if me is None:
         raise RuntimeError(f"The Instagram key does not cover {IG_USERNAME}, nothing posted")
+    # A reel can also be put up by hand or another tool, so look before posting.
+    recent = call(f"{IG}/{me}/media?fields=caption,permalink&limit=15", headers=auth)[0].get("data", [])
+    for m in recent:
+        if same(m.get("caption"), post["instagram_caption"]):
+            return m["permalink"], True
     path = urllib.parse.quote(video.relative_to(ROOT).as_posix())
     url = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/{os.environ['GITHUB_SHA']}/{path}"
     box = call(f"{IG}/{me}/media", form({
@@ -80,13 +92,18 @@ def facebook(post, video):
         raise RuntimeError(f"The Facebook key must cover only the Page {FB_PAGE}, nothing posted")
     me, tok = pages[0]["id"], pages[0]["access_token"]
     auth = {"Authorization": f"Bearer {tok}"}
+    text = post.get("facebook_caption", post["instagram_caption"])
+    recent = call(f"{IG}/{me}/video_reels?fields=id,description&limit=15", headers=auth)[0].get("data", [])
+    for m in recent:
+        if same(m.get("description"), text):
+            return f"https://www.facebook.com/reel/{m['id']}", True
     data = video.read_bytes()
     vid = call(f"{IG}/{me}/video_reels", form({"upload_phase": "start"}), auth)[0]["video_id"]
     call(f"https://rupload.facebook.com/video-upload/v26.0/{vid}", data,
          {"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(len(data)),
           "Content-Type": "application/octet-stream"})
     call(f"{IG}/{me}/video_reels", form({"upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
-                                         "description": post.get("facebook_caption", post["instagram_caption"])}), auth)
+                                         "description": text}), auth)
     link = f"https://www.facebook.com/reel/{vid}"
     # From here the reel may already be public, so only a clear failure counts as one.
     for _ in range(30):
@@ -105,6 +122,9 @@ def facebook(post, video):
 def main():
     log = json.loads(LOG.read_text(encoding="utf-8")) if LOG.exists() else {}
     posts = [d for d in sorted((ROOT / "queue").iterdir()) if (d / "post.json").exists() and (d / "reel.mp4").exists()]
+    posts = [(d, json.loads((d / "post.json").read_text(encoding="utf-8"))) for d in posts]
+    today = datetime.now(timezone(timedelta(hours=5, minutes=30))).strftime("%Y-%m-%d")
+    posts = [(d, p) for d, p in posts if p.get("date", "") <= today]  # a later "date" holds a reel back
     bad = 0
     # Each site keeps its own place in the queue, so a problem on one never stops the other.
     for name, fn in (("youtube", youtube), ("instagram", instagram), ("facebook", facebook)):
@@ -112,19 +132,22 @@ def main():
         if key and not os.environ.get(key):
             print(f"::notice::{name}: not connected yet, skipped")
             continue
-        d = next((d for d in posts if name not in log.get(d.name, {})), None)
-        if d is None:
-            print(f"::warning::{name}: the queue is empty, nothing to post today")
-            continue
-        try:
-            link = fn(json.loads((d / "post.json").read_text(encoding="utf-8")), d / "reel.mp4")
-        except Exception as e:
-            bad = 1
-            print(f"::error::{name}, {d.name}: {type(e).__name__}: {e}")
-            continue
-        log.setdefault(d.name, {})[name] = link
-        LOG.write_text(json.dumps(log, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-        print(name, link)
+        todo = [(d, p) for d, p in posts if name not in log.get(d.name, {})]
+        if not todo:
+            print(f"::warning::{name}: nothing to post today")
+        for d, p in todo:
+            try:
+                r = fn(p, d / "reel.mp4")
+            except Exception as e:
+                bad = 1
+                print(f"::error::{name}, {d.name}: {type(e).__name__}: {e}")
+                break
+            link, already = r if isinstance(r, tuple) else (r, False)
+            log.setdefault(d.name, {})[name] = link
+            LOG.write_text(json.dumps(log, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+            print(name, link, "(was already up)" if already else "")
+            if not already:
+                break  # one new post a day on each site
     return bad
 
 
