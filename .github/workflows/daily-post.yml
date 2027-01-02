@@ -1,22 +1,38 @@
 name: Daily post
 on:
-  schedule:
-    - cron: "23 13 * * *" # 6:53 PM India time
-    - cron: "53 13 * * *" # 7:23 PM, backup: does nothing if the reel already went out
-  workflow_dispatch:
+  push: # adding a reel starts the job at once; GitHub's own timer ran hours late
+    branches: [main]
+    paths: ["queue/**/post.json"]
+  workflow_dispatch: # posts straight away
 permissions:
   contents: write
-concurrency: daily-post
 jobs:
+  wait:
+    if: github.event_name == 'push' && vars.POSTING == 'on'
+    concurrency:
+      group: wait-for-evening
+      cancel-in-progress: true # a newer reel or a corrected caption restarts the wait
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - name: Wait until 6:53 PM India time
+        run: |
+          s=$(( $(TZ=Asia/Kolkata date -d '18:53' +%s) - $(date +%s) ))
+          [ $s -gt 300 ] || s=300 # at least 5 minutes, so the video is built first
+          if [ $s -gt 21000 ]; then echo "::error::Add the reel after 1:05 PM India time, GitHub can't wait longer"; exit 1; fi
+          echo "Waiting $((s / 60)) minutes"
+          sleep $s
   post:
-    if: vars.POSTING == 'on' || github.event_name == 'workflow_dispatch'
+    needs: wait
+    if: ${{ !cancelled() && (needs.wait.result == 'success' || github.event_name == 'workflow_dispatch') }}
+    concurrency: daily-post
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main # always read the newest posted.json, so nothing goes out twice
-      - run: python3 post.py
+      - run: GITHUB_SHA=$(git rev-parse HEAD) python3 post.py
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
