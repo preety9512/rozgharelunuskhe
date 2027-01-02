@@ -1,0 +1,49 @@
+{
+ "speed": 1.15,
+ "scenes": [
+  {
+   "art": "<g transform=\"translate(40 6) scale(.8)\"><path d=\"M96 150C90 50 150 24 200 24s110 26 104 126v150H96Z\" fill=\"#3A2A20\"/><path d=\"M150 262h100v50c60 10 90 30 96 88H54c6-58 36-78 96-88Z\" fill=\"#D95F7B\"/><path d=\"M164 236h72v76c-16 22-56 22-72 0Z\" fill=\"#D9945F\"/><ellipse cx=\"200\" cy=\"162\" rx=\"78\" ry=\"94\" fill=\"#E8A872\"/><path d=\"M118 160C116 90 160 62 200 58c44 4 84 32 82 102-24-20-50-50-62-78-20 40-60 66-102 78Z\" fill=\"#3A2A20\"/><circle cx=\"200\" cy=\"112\" r=\"7\" fill=\"#E0483C\"/><path d=\"M150 166l24 10-24 10M250 166l-24 10 24 10M180 224q20-18 40 0\" stroke=\"#3A2A20\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/></g><path d=\"M128 336q72-34 144 0l-10 52H138Z\" fill=\"#B8405E\"/><circle cx=\"200\" cy=\"356\" r=\"26\" fill=\"#E0483C\"/><path transform=\"translate(52 250) rotate(-16)\" d=\"M0-44L-22 8H-4L-10 44L22-10H4Z\" fill=\"#F2B441\"/><path transform=\"translate(348 250) rotate(16)\" d=\"M0-44L-22 8H-4L-10 44L22-10H4Z\" fill=\"#F2B441\"/><path transform=\"translate(40 350) rotate(-30)\" d=\"M0-44L-22 8H-4L-10 44L22-10H4Z\" fill=\"#F2B441\"/><path transform=\"translate(360 350) rotate(30)\" d=\"M0-44L-22 8H-4L-10 44L22-10H4Z\" fill=\"#F2B441\"/>",
+   "bg": "#6B2547",
+   "title": "हर महीने वही पेट दर्द?",
+   "sub": "पीरियड्स में ये 3 चीज़ें आज़माएँ",
+   "say": "हर महीने वही पेट दर्द? पीरियड्स में, ये तीन चीज़ें आज़माइए!"
+  },
+  {
+   "art": "<path d=\"M150 62q-16-16 0-32t0-26M200 62q-16-16 0-32t0-26M250 62q-16-16 0-32t0-26\" stroke=\"#FFF4DC\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"172\" y=\"78\" width=\"56\" height=\"44\" rx=\"8\" fill=\"#3A2A20\"/><path d=\"M164 118h72q6 30 40 40a30 30 0 0 1 22 30v160a40 40 0 0 1-40 40H142a40 40 0 0 1-40-40V188a30 30 0 0 1 22-30q34-10 40-40Z\" fill=\"#E0483C\"/><path d=\"M84 226H316V326H84Z\" fill=\"#FFF4DC\"/><path d=\"M84 250H316M84 302H316\" stroke=\"#F2B441\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M96 326v22M130 326v22M164 326v22M198 326v22M232 326v22M266 326v22M300 326v22\" stroke=\"#FFF4DC\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/>",
+   "bg": "#1F4F66",
+   "title": "1. गर्म सिकाई",
+   "sub": "बोतल को तौलिए में लपेटकर पेट पर रखें",
+   "say": "पहली, गर्म पानी की बोतल, तौलिए में लपेटकर, पेट पर रखिए।",
+   "note": "बोतल सीधे त्वचा पर न रखें। सोते समय इस्तेमाल न करें।"
+  },
+  {
+   "art": "<path d=\"M110 20h180q-26 120 30 230 10 90-20 150H100q-30-60-20-150 56-110 30-230Z\" fill=\"#D95F7B\"/><path d=\"M74 290q126 40 252 0l-16 110H90Z\" fill=\"#1F4F66\"/><path d=\"M200 156a80 80 0 1 1-74 50\" stroke=\"#FFF4DC\" stroke-width=\"11\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M104 222l22-18 20 22\" stroke=\"#FFF4DC\" stroke-width=\"11\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M400 214q-70-6-118 18-44 6-62 34-6 16 16 14l40-8q20 26 124 18Z\" fill=\"#D9945F\"/><path d=\"M238 262q20-12 40-12M250 276q18-10 34-10\" stroke=\"#B8703F\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/>",
+   "bg": "#6B3A12",
+   "title": "2. हल्की मालिश",
+   "sub": "पेट और कमर पर, हल्के हाथ से",
+   "say": "दूसरी, पेट और कमर पर, हल्के हाथ से मालिश कीजिए।"
+  },
+  {
+   "art": "<path d=\"M60 384H340\" stroke=\"#FFF4DC\" stroke-width=\"9\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M172 74a42 42 0 1 1 78 20l14 54q-24 4-30-22-40 20-62-52Z\" fill=\"#3A2A20\"/><circle cx=\"206\" cy=\"78\" r=\"36\" fill=\"#E8A872\"/><path d=\"M176 120h56l20 120h-92Z\" fill=\"#D95F7B\"/><path d=\"M182 244L136 372M228 244L262 300L280 372\" stroke=\"#1F4F66\" stroke-width=\"32\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M136 376h-28M280 376h30\" stroke=\"#F2B441\" stroke-width=\"18\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M184 138L140 190L112 168M226 138L262 190L296 176\" stroke=\"#E8A872\" stroke-width=\"20\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M44 130H100M30 190H84M50 250H110\" stroke=\"#F2B441\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/>",
+   "bg": "#1F5B4A",
+   "title": "3. थोड़ा टहलें",
+   "sub": "या हल्का योग करें",
+   "say": "तीसरी, थोड़ा टहलिए, या हल्का योग कीजिए।"
+  },
+  {
+   "art": "doctor",
+   "bg": "#7A2630",
+   "title": "डॉक्टर से कब मिलें?",
+   "sub": "दर्द बहुत तेज़ हो, ब्लीडिंग ज़्यादा हो, या रोज़ के काम रुक जाएँ",
+   "say": "दर्द बहुत तेज़ हो, ब्लीडिंग ज़्यादा हो, या काम रुक जाए, तो डॉक्टर को दिखाएं।",
+   "note": "यह सामान्य जानकारी है, डॉक्टर की सलाह का विकल्प नहीं।"
+  },
+  {
+   "art": "logo",
+   "bg": "#1F5B4A",
+   "title": "सिकाई या टहलना?",
+   "sub": "कमेंट में बताएँ, और अपनी सहेली को भेजें",
+   "say": "आपको किससे आराम मिलता है? कमेंट में बताइए, और अपनी सहेली को भेजिए।"
+  }
+ ]
+}
