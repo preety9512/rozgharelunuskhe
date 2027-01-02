@@ -9,19 +9,28 @@ permissions:
 jobs:
   wait:
     if: github.event_name == 'push' && vars.POSTING == 'on'
-    concurrency:
-      group: wait-for-evening
-      cancel-in-progress: true # a newer reel or a corrected caption restarts the wait
     runs-on: ubuntu-latest
     timeout-minutes: 358
+    strategy:
+      max-parallel: 1 # one job can wait 6 hours at most, so five take turns
+      matrix:
+        turn: [1, 2, 3, 4, 5]
     steps:
-      - name: Wait until 6:53 PM India time
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Wait until 6:53 PM India time on the reel's date
         run: |
-          s=$(( $(TZ=Asia/Kolkata date -d '18:53' +%s) - $(date +%s) ))
-          [ $s -gt 300 ] || s=300 # at least 5 minutes, so the video is built first
-          if [ $s -gt 21000 ]; then echo "::error::Add the reel after 1:05 PM India time, GitHub can't wait longer"; exit 1; fi
-          echo "Waiting $((s / 60)) minutes"
+          day=$(git diff --name-only --diff-filter=d HEAD~1 HEAD -- 'queue/*/post.json' | xargs -r -d '\n' cat | grep -o '"date": *"[0-9-]*"' | grep -o '20[0-9-]*' | sort | tail -1 || true)
+          s=$(( $(TZ=Asia/Kolkata date -d "${day:-today} 18:53" +%s) - $(date +%s) ))
+          if [ $s -gt 102000 ]; then echo "::error::GitHub can wait 28 hours at most"; exit 1; fi
+          [ "$TURN" != 1 ] || [ $s -gt 300 ] || s=300 # at least 5 minutes, so the video is built first
+          [ $s -gt 0 ] || { echo "It is time"; exit 0; }
+          [ $s -lt 20700 ] || s=20700
+          echo "Waiting $((s / 60)) minutes for ${day:-today}"
           sleep $s
+        env:
+          TURN: ${{ matrix.turn }}
   post:
     needs: wait
     if: ${{ !cancelled() && (needs.wait.result == 'success' || github.event_name == 'workflow_dispatch') }}
